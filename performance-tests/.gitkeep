@@ -1,0 +1,3 @@
+New-Item results\raw\.gitkeep -ItemType File
+New-Item results\summary\.gitkeep -ItemType File
+New-Item results\screenshots\.gitkeep -ItemType File

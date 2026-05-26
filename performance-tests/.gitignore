@@ -1,0 +1,20 @@
+# Real environment files
+config/local.env.json
+config/staging.env.json
+.env
+
+# Raw results can be large
+results/raw/*
+!results/raw/.gitkeep
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Node, if later needed
+node_modules/
+
+# k6 temporary/output files
+.k6/
