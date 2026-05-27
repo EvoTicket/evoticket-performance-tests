@@ -2,6 +2,198 @@
 BEGIN;
 
 -- ============================================================
+-- UPSERT IAM location + PLT organizer profile
+-- organizer_id in inventory_service.events must be
+-- organization_profiles.id, NOT iam_service.users.id
+-- ============================================================
+
+INSERT INTO iam_service.provinces(code, name, division_type, codename, phone_code)
+VALUES (1, 'Thành phố Hồ Chí Minh', 'thành phố trung ương', 'thanh_pho_ho_chi_minh', 28)
+    ON CONFLICT (code) DO UPDATE
+                              SET name          = EXCLUDED.name,
+                              division_type = EXCLUDED.division_type,
+                              codename      = EXCLUDED.codename,
+                              phone_code    = EXCLUDED.phone_code;
+
+INSERT INTO iam_service.wards(code, name, division_type, codename, province_code)
+VALUES (4, 'Phường Bến Nghé', 'phường', 'phuong_ben_nghe', 1)
+    ON CONFLICT (code) DO UPDATE
+                              SET name          = EXCLUDED.name,
+                              division_type = EXCLUDED.division_type,
+                              codename      = EXCLUDED.codename,
+                              province_code = EXCLUDED.province_code;
+
+WITH upsert_organizer_user AS (
+INSERT INTO iam_service.users(
+    email,
+    password,
+    first_name,
+    last_name,
+    phone_number,
+    date_of_birth,
+    avatar_url,
+    gender,
+    auth_provider,
+    user_address,
+    province_code,
+    ward_code,
+    status,
+    account_non_expired,
+    account_non_locked,
+    credentials_non_expired,
+    enabled,
+    created_at,
+    updated_at
+)
+VALUES (
+    'plt.organizer@evoticket.test',
+    NULL,
+    'PLT',
+    'Organizer',
+    '0900000401',
+    DATE '2000-05-20',
+    'https://cellphones.com.vn/sforum/wp-content/uploads/2023/10/avatar-trang-4.jpg',
+    'MALE',
+    'LOCAL',
+    '1 Performance Street',
+    1,
+    4,
+    'ACTIVE',
+    true,
+    true,
+    true,
+    true,
+    NOW(),
+    NOW()
+    )
+ON CONFLICT (email) DO UPDATE
+                           SET first_name              = EXCLUDED.first_name,
+                           last_name               = EXCLUDED.last_name,
+                           phone_number            = EXCLUDED.phone_number,
+                           avatar_url              = EXCLUDED.avatar_url,
+                           gender                  = EXCLUDED.gender,
+                           auth_provider           = EXCLUDED.auth_provider,
+                           user_address            = EXCLUDED.user_address,
+                           province_code           = EXCLUDED.province_code,
+                           ward_code               = EXCLUDED.ward_code,
+                           status                  = EXCLUDED.status,
+                           account_non_expired     = true,
+                           account_non_locked      = true,
+                           credentials_non_expired = true,
+                           enabled                 = true,
+                           updated_at              = NOW()
+                           RETURNING id
+                           )
+                       INSERT INTO iam_service.user_roles(user_id, role_name)
+SELECT u.id, r.role_name
+FROM upsert_organizer_user u
+         CROSS JOIN (VALUES ('USER'), ('ORGANIZER')) AS r(role_name)
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM iam_service.user_roles ur
+    WHERE ur.user_id = u.id
+      AND ur.role_name = r.role_name
+);
+
+WITH organizer_user AS (
+    SELECT id
+    FROM iam_service.users
+    WHERE email = 'plt.organizer@evoticket.test'
+    LIMIT 1
+    ),
+    updated_org AS (
+UPDATE iam_service.organization_profiles op
+SET organization_name    = 'EvoTicket Performance Test Organizer',
+    legal_name           = 'Công ty TNHH EvoTicket Performance Test',
+    tax_code             = 'PLT-ORG-0001',
+    logo_url             = 'https://cellphones.com.vn/sforum/wp-content/uploads/2023/10/avatar-trang-4.jpg',
+    cover_url            = 'https://res.cloudinary.com/dvnnvjtau/image/upload/v1779873450/plt-flash-sale-banner_yarm9w.jpg',
+    description          = 'Verified organizer profile used for EvoTicket performance test seed data.',
+    short_description    = 'PLT verified organizer',
+    public_bio           = 'Organizer profile reserved for local/staging performance testing.',
+    business_address     = '1 Performance Street',
+    billing_address      = '1 Performance Street, Phường Bến Nghé, Thành phố Hồ Chí Minh',
+    ward_code            = 4,
+    province_code        = 1,
+    business_phone       = '0900000401',
+    business_email       = 'plt.organizer@evoticket.test',
+    website              = 'https://evoticket.test',
+    business_license_url = 'https://evoticket.test/licenses/plt-organizer.pdf',
+    business_type        = 'EVENT_ORGANIZER',
+    organization_type    = 'COMPANY',
+    verification_level   = 'STANDARD',
+    tax_verified         = true,
+    status               = 'VERIFIED',
+    rejection_reason     = NULL,
+    verified_at          = NOW(),
+    updated_at           = NOW()
+FROM organizer_user ou
+WHERE op.user_id = ou.id
+   OR op.tax_code = 'PLT-ORG-0001'
+    RETURNING op.id
+    )
+INSERT INTO iam_service.organization_profiles(
+    user_id,
+    organization_name,
+    legal_name,
+    tax_code,
+    logo_url,
+    cover_url,
+    description,
+    short_description,
+    public_bio,
+    business_address,
+    billing_address,
+    ward_code,
+    province_code,
+    business_phone,
+    business_email,
+    website,
+    business_license_url,
+    business_type,
+    organization_type,
+    verification_level,
+    tax_verified,
+    status,
+    rejection_reason,
+    verified_at,
+    created_at,
+    updated_at
+)
+SELECT
+    ou.id,
+    'EvoTicket Performance Test Organizer',
+    'Công ty TNHH EvoTicket Performance Test',
+    'PLT-ORG-0001',
+    'https://cellphones.com.vn/sforum/wp-content/uploads/2023/10/avatar-trang-4.jpg',
+    'https://res.cloudinary.com/dvnnvjtau/image/upload/v1779873450/plt-flash-sale-banner_yarm9w.jpg',
+    'Verified organizer profile used for EvoTicket performance test seed data.',
+    'PLT verified organizer',
+    'Organizer profile reserved for local/staging performance testing.',
+    '1 Performance Street',
+    '1 Performance Street, Phường Bến Nghé, Thành phố Hồ Chí Minh',
+    4,
+    1,
+    '0900000401',
+    'plt.organizer@evoticket.test',
+    'https://evoticket.test',
+    'https://evoticket.test/licenses/plt-organizer.pdf',
+    'EVENT_ORGANIZER',
+    'COMPANY',
+    'STANDARD',
+    true,
+    'VERIFIED',
+    NULL,
+    NOW(),
+    NOW(),
+    NOW()
+FROM organizer_user ou
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM updated_org
+);
+
+-- ============================================================
 -- GUARD: ensure at least one organization_profile exists
 -- (organizer_id in events = organization_profiles.id, NOT user_id)
 -- ============================================================
