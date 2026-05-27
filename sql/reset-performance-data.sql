@@ -1,3 +1,23 @@
+-- sql/reset-performance-data.sql
+
+BEGIN;
+
+TRUNCATE TABLE
+    order_service.resale_listings,
+  order_service.ticket_assets,
+  order_service.order_items,
+  order_service.orders,
+  checkin_service.ticket_access_state,
+  inventory_service.showtime_checkers,
+  inventory_service.ticket_types,
+  inventory_service.showtimes,
+  inventory_service.events
+RESTART IDENTITY CASCADE;
+
+COMMIT;
+
+
+
 BEGIN;
 
 -- 1) Check-in side effects must be removed before ticket/order data.
