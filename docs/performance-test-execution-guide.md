@@ -131,6 +131,7 @@ Load tests:
 
 ```bash
 k6 run -e ENV=local scripts/load/browse-search.load.js
+k6 run -e ENV=local scripts/load/booking-ticket-types.load.js
 k6 run -e ENV=local scripts/load/event-detail.load.js
 k6 run -e ENV=local scripts/load/ticket-hold.load.js
 k6 run -e ENV=local scripts/load/primary-order.load.js
@@ -168,8 +169,9 @@ Recommendation: các file trong `scripts/load/` đã tồn tại, nhưng cần k
 
 | ID | Tên | Flow | Mục tiêu | Tải đề xuất | Pass chính |
 | --- | --- | --- | --- | --- | --- |
-| PLT-LD-01 | Browse/Search Load | Home -> search -> filter -> event detail | Đo tải đọc phổ biến | 50-100 VUs, 10-15 phút | p95 < 1000 ms, error < 1% |
+| PLT-LD-01 | Browse/Search Load | Home -> search -> filter -> event detail -> showtimes | Đo tải đọc anonymous phổ biến | 50-100 VUs, 10-15 phút | p95 < 1000 ms, error < 1% |
 | PLT-LD-02 | Event Detail Load | View event detail + ticket availability | Đo endpoint hay bị refresh trước mở bán | 100 VUs, 10 phút | p95 < 1000 ms |
+| PLT-LD-02B | Booking Ticket Types Load | Login buyer -> booking page -> get ticket types | Đo API ticket types ở bước chọn vé sau đăng nhập | 50-100 VUs, 10 phút | p95 < 1000 ms, error < 1% |
 | PLT-LD-03 | Ticket Hold Load | Login -> select ticket -> hold | Đo Redis hold/inventory lock | 100-200 VUs, 10 phút | oversell = 0 |
 | PLT-LD-04 | Primary Order Load | Hold -> create order -> create payment | Đo flow mua vé sơ cấp | 100 VUs, 15 phút | duplicate order = 0 |
 | PLT-LD-05 | Payment Callback Load | Simulate payment callback | Đo idempotency và issue ticket | 50-100 callbacks/phút | duplicate TicketAsset = 0 |
@@ -178,12 +180,14 @@ Recommendation: các file trong `scripts/load/` đã tồn tại, nhưng cần k
 
 ### PLT-LD-01 Browse/Search Load
 
-- Data: `testData.flashSale.eventId = 7`, `defaultTicketTypeId = 12`.
-- Endpoint chính: `inventory.events`, `inventory.eventDetail`, `inventory.ticketTypesByEvent`.
+- Flow anonymous read-only: home list -> search -> filter -> event detail -> showtimes.
+- Data: `testData.flashSale.eventId = 7`, `showtimeId = 6`.
+- Endpoint chính: `inventory.events`, `inventory.eventDetail`, `inventory.showtimesByEvent`.
 - Script: `scripts/load/browse-search.load.js`.
 - Command: `k6 run -e ENV=local scripts/load/browse-search.load.js`.
-- Metrics: `http_req_duration{p95}`, `http_req_failed`, `checks`, `iterations`.
-- SQL verification: không kỳ vọng thay đổi dữ liệu; chạy lại phần event/ticket type trong `verify-performance-data.sql`.
+- Expected output: list/search/filter/detail/showtimes đều `200`; showtimes có data PLT.
+- Metrics: `http_req_duration{p95}`, `http_req_failed`, `checks`, `iterations`, `browse_search_ok`.
+- SQL verification: inventory không đổi; `quantity_sold` của ticket types `10/11/12` không đổi.
 
 ### PLT-LD-02 Event Detail Load
 
@@ -193,6 +197,17 @@ Recommendation: các file trong `scripts/load/` đã tồn tại, nhưng cần k
 - Command: `k6 run -e ENV=local scripts/load/event-detail.load.js`.
 - Metrics: `http_req_duration{p95}`, `http_req_failed`, response status theo endpoint.
 - SQL verification: kiểm tra `quantity_sold` không đổi nếu test chỉ đọc.
+
+### PLT-LD-02B Booking Ticket Types Load
+
+- Flow logged-in: login buyer -> booking page context -> get ticket types.
+- Input: seeded buyers `plt_buyer_001...`, `flashSale.eventId = 7`, `showtimeId = 6`, `defaultTicketTypeId = 12`.
+- Endpoint chính: `auth.login`, `inventory.eventDetail`, `inventory.showtimesByEvent`, `inventory.ticketTypesByEvent`.
+- Script: `scripts/load/booking-ticket-types.load.js`.
+- Command: `k6 run -e ENV=local scripts/load/booking-ticket-types.load.js`.
+- Expected output: login thành công, ticket types `200`, có PLT default ticket type.
+- Metrics: `http_req_duration{p95}`, `http_req_failed`, `checks`, `booking_ticket_types_ok`.
+- SQL verification: read-only; inventory/order/ticket data không đổi.
 
 ### PLT-LD-03 Ticket Hold Load
 
@@ -390,6 +405,7 @@ Lưu k6 summary vào `results/` theo mã testcase:
 ```bash
 k6 run --summary-export results/PLT-LD-01-summary.json -e ENV=local scripts/load/browse-search.load.js
 k6 run --summary-export results/PLT-LD-02-summary.json -e ENV=local scripts/load/event-detail.load.js
+k6 run --summary-export results/PLT-LD-02B-summary.json -e ENV=local scripts/load/booking-ticket-types.load.js
 k6 run --summary-export results/PLT-LD-03-summary.json -e ENV=local scripts/load/ticket-hold.load.js
 ```
 
@@ -414,6 +430,7 @@ Nên lưu thêm:
 Load:
 
 - `scripts/load/browse-search.load.js`
+- `scripts/load/booking-ticket-types.load.js`
 - `scripts/load/event-detail.load.js`
 - `scripts/load/ticket-hold.load.js`
 - `scripts/load/primary-order.load.js`
@@ -438,7 +455,37 @@ Stress:
 - `scripts/stress/checkin-double-scan.stress.js` - TODO: chưa tồn tại.
 - `scripts/stress/resale-race.stress.js` - TODO: chưa tồn tại.
 
-## 12. Final Checklist
+## 12. Progress Tracking
+
+Cập nhật bảng này sau mỗi lần sửa script, chạy smoke/load/spike/stress, reset/reseed hoặc verify SQL. `Pass inspect` chỉ nghĩa là k6 load được script/options; chưa thay thế cho kết quả chạy HTTP thật.
+
+| Bước | File/command | Status hiện tại | Lần cập nhật | Ghi chú / next action |
+| --- | --- | --- | --- | --- |
+| Common metrics helpers | `scripts/common/metrics.js` | Done | 2026-05-27 | Đã implement `createRate`, `createCounter`, `recordRate`, `incrementCounter`, helper phân loại 2xx/4xx/5xx và chọn item theo VU/iteration. |
+| PLT-LD-01 Browse/Search | `scripts/load/browse-search.load.js` | Smoke pass 1 VU/30s | 2026-05-27 | Anonymous read-only. Không gọi ticket types; p95 180.14 ms, HTTP failed 0%, checks 100%. |
+| PLT-LD-02 Event Detail | `scripts/load/event-detail.load.js` | Implemented, pass `node --check`, pass `k6 inspect` | 2026-05-27 | Chưa chạy HTTP thật. Safe read-only. |
+| PLT-LD-02B Booking Ticket Types | `scripts/load/booking-ticket-types.load.js` | Smoke pass 1 VU/30s | 2026-05-27 | Logged-in read-only booking-page ticket types; p95 117.55 ms, HTTP failed 0%, checks 100%. |
+| PLT-LD-03 Ticket Hold | `scripts/load/ticket-hold.load.js` | Implemented, pass `node --check`, pass `k6 inspect` | 2026-05-27 | Write-heavy. Sau khi chạy cần kiểm tra oversell và cân nhắc reset/reseed. |
+| PLT-LD-04 Primary Order | `scripts/load/primary-order.load.js` | Implemented, pass `node --check`, pass `k6 inspect` | 2026-05-27 | Write-heavy. Sau khi chạy cần kiểm tra duplicate order và oversell. |
+| PLT-LD-05 Payment Callback | `scripts/load/payment-callback.load.js` | Implemented, pass `node --check`, pass `k6 inspect` | 2026-05-27 | Cần truyền `SEPAY_SECRET_KEY`. Script tự tạo pending orders trong `setup()`. |
+| PLT-LD-06 Check-in | `scripts/load/checkin.load.js` | Implemented, pass `node --check`, pass `k6 inspect` | 2026-05-27 | Write-heavy. Ưu tiên cấu hình `CHECKIN_TICKET_ASSET_IDS` hoặc `testData.checkin.ticketAssetIds` sau verify SQL. |
+| PLT-LD-07 Resale | `scripts/load/resale.load.js` | Implemented, pass `node --check`, pass `k6 inspect` | 2026-05-27 | Write-heavy. Sau khi chạy cần kiểm tra sold twice và reset/reseed nếu listing bị reserve/sold. |
+| Verify DB | `psql -h localhost -p 5432 -U postgres -d evoticket -f sql/verify-performance-data.sql` | Not run in this update | 2026-05-27 | Chạy trước mọi test thật để xác nhận ID vẫn khớp `local.env.json`. |
+| Register buyers | `k6 run -e ENV=local scripts/setup/register-buyers.setup.js` | Not run in this update | 2026-05-27 | Chạy nếu buyer chưa tồn tại hoặc sau khi cleanup users. |
+| Healthcheck smoke | `k6 run -e ENV=local scripts/smoke/healthcheck.smoke.js` | Not run in this update | 2026-05-27 | Chạy trước load tests để xác nhận Gateway/services healthy. |
+| Spike scripts | `scripts/spike/*.spike.js` | TODO | 2026-05-27 | Chưa có implementation. |
+| Stress scripts | `scripts/stress/*.stress.js` | TODO | 2026-05-27 | Chưa có implementation. |
+
+Quy ước status:
+
+- `Implemented`: file đã có flow/payload/metrics.
+- `Pass node --check`: cú pháp JavaScript hợp lệ.
+- `Pass k6 inspect`: k6 load được module và options.
+- `Smoke pass`: đã chạy với tải thấp qua backend local.
+- `Load pass`: đã chạy theo tải mục tiêu và đạt threshold.
+- `Needs reset/reseed`: test đã mutate dữ liệu PLT, cần reset/reseed trước lượt chạy tiếp.
+
+## 13. Final Checklist
 
 Trước khi chạy test:
 

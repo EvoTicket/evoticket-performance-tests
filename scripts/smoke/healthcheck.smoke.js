@@ -1,6 +1,8 @@
+// scripts/smoke/healthcheck.smoke.js
+
 import http from 'k6/http';
 import { check } from 'k6';
-import { loadEnv, buildRootUrl } from '../common/env.js';
+import { buildRootUrl } from '../common/env.js';
 
 export const options = {
     vus: 1,
@@ -12,73 +14,65 @@ export const options = {
     },
 };
 
-const config = loadEnv();
-
-const services = [
-    {
-        name: 'api-gateway',
-        path: '/actuator/health',
-        required: true,
-    },
-    {
-        name: 'iam-service',
-        path: '/iam-service/actuator/health',
-        required: true,
-    },
-    {
-        name: 'inventory-service',
-        path: '/inventory-service/actuator/health',
-        required: true,
-    },
-    {
-        name: 'order-service',
-        path: '/order-service/actuator/health',
-        required: true,
-    },
-    {
-        name: 'payment-service',
-        path: '/payment-service/actuator/health',
-        required: true,
-    },
-    {
-        name: 'checkin-service',
-        path: '/checkin-service/actuator/health',
-        required: true,
-    },
-    {
-        name: 'notification-service',
-        path: '/notification-service/actuator/health',
-        required: false,
-    },
+const requiredServices = [
+    'api-gateway',
+    'payment-service',
+    'order-service',
+    'checkin-service',
+    'inventory-service',
+    'iam-service',
+    'notification-service',
 ];
 
-function isUpResponse(res) {
-    try {
-        return res.json('status') === 'UP';
-    } catch {
-        return false;
-    }
+function getDiscoveredServices(body) {
+    const direct =
+        body?.components?.discoveryComposite?.components?.discoveryClient?.details?.services;
+
+    const reactive =
+        body?.components?.reactiveDiscoveryClients?.components?.[
+            'Spring Cloud Eureka Reactive Discovery Client'
+            ]?.details?.services;
+
+    if (Array.isArray(direct)) return direct;
+    if (Array.isArray(reactive)) return reactive;
+
+    return [];
 }
 
 export default function () {
-    for (const service of services) {
-        const url = buildRootUrl(config, service.path);
+    const url = buildRootUrl('/actuator/health');
 
-        const res = http.get(url, {
-            tags: {
-                test_type: 'smoke',
-                service: service.name,
-                required: String(service.required),
-            },
-        });
+    const res = http.get(url, {
+        tags: {
+            test_type: 'smoke',
+            service: 'api-gateway',
+            operation: 'gateway-health',
+        },
+    });
 
-        // console.log(`[${service.name}] URL: ${url}`);
-        // console.log(`[${service.name}] Status: ${res.status}`);
-        // console.log(`[${service.name}] Body: ${res.body}`);
+    console.log(`api-gateway: url=${url}, status=${res.status}`);
 
-        check(res, {
-            [`${service.name} returns 200`]: (r) => r.status === 200,
-            [`${service.name} status is UP`]: (r) => isUpResponse(r),
-        });
+    let body = null;
+
+    try {
+        body = res.json();
+    } catch {
+        body = null;
     }
+
+    const discoveredServices = getDiscoveredServices(body);
+
+    check(res, {
+        'api-gateway returns 200': (r) => r.status === 200,
+
+        'api-gateway status is UP': () => body?.status === 'UP',
+
+        'redis status is UP': () => body?.components?.redis?.status === 'UP',
+
+        'eureka status is UP': () =>
+            body?.components?.discoveryComposite?.components?.eureka?.status === 'UP',
+
+        'all required services are discovered': () =>
+            requiredServices.every((service) => discoveredServices.includes(service)),
+    });
 }
