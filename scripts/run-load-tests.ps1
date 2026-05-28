@@ -77,86 +77,86 @@ $CommonArgs = @(
     "-e", "ABORT_MIN_CHECK_RATE=0.5"
 )
 
-Run-K6Test `
-    -Name "PLT-LD-01-browse-search" `
-    -Script "scripts/load/browse-search.load.js" `
-    -K6Args ($CommonArgs + @(
-    "-e", "VUS=50",
-    "-e", "DURATION=10m",
-    "-e", "ABORT_MIN_BUSINESS_RATE=0.5"
-))
+#Run-K6Test `
+#    -Name "PLT-LD-01-browse-search" `
+#    -Script "scripts/load/browse-search.load.js" `
+#    -K6Args ($CommonArgs + @(
+#    "-e", "VUS=50",
+#    "-e", "DURATION=10m",
+#    "-e", "ABORT_MIN_BUSINESS_RATE=0.5"
+#))
+#
+#Run-K6Test `
+#    -Name "PLT-LD-02-event-detail" `
+#    -Script "scripts/load/event-detail.load.js" `
+#    -K6Args ($CommonArgs + @(
+#    "-e", "VUS=100",
+#    "-e", "DURATION=10m",
+#    "-e", "ABORT_MIN_BUSINESS_RATE=0.5"
+#))
 
-Run-K6Test `
-    -Name "PLT-LD-02-event-detail" `
-    -Script "scripts/load/event-detail.load.js" `
-    -K6Args ($CommonArgs + @(
-    "-e", "VUS=100",
-    "-e", "DURATION=10m",
-    "-e", "ABORT_MIN_BUSINESS_RATE=0.5"
-))
+#Run-K6Test `
+#    -Name "PLT-LD-03-booking-ticket-types" `
+#    -Script "scripts/load/booking-ticket-types.load.js" `
+#    -K6Args ($CommonArgs + @(
+#    "-e", "VUS=50",
+#    "-e", "DURATION=10m",
+#    "-e", "ABORT_MIN_BUSINESS_RATE=0.5"
+#))
 
-Run-K6Test `
-    -Name "PLT-LD-03-booking-ticket-types" `
-    -Script "scripts/load/booking-ticket-types.load.js" `
-    -K6Args ($CommonArgs + @(
-    "-e", "VUS=50",
-    "-e", "DURATION=10m",
-    "-e", "ABORT_MIN_BUSINESS_RATE=0.5"
-))
+#Run-K6Test `
+#    -Name "PLT-LD-04-ticket-hold" `
+#    -Script "scripts/load/ticket-hold.load.js" `
+#    -K6Args ($CommonArgs + @(
+#    "-e", "VUS=100",
+#    "-e", "DURATION=10m",
+#    "-e", "ABORT_MIN_HOLD_RATE=0.5"
+#))
+#
+#Run-K6Test `
+#    -Name "PLT-LD-05-primary-order" `
+#    -Script "scripts/load/primary-order.load.js" `
+#    -K6Args ($CommonArgs + @(
+#    "-e", "VUS=100",
+#    "-e", "DURATION=15m",
+#    "-e", "ABORT_MIN_ORDER_RATE=0.5",
+#    "-e", "ABORT_MIN_DUPLICATE_GUARD_RATE=0.5"
+#))
 
-Run-K6Test `
-    -Name "PLT-LD-04-ticket-hold" `
-    -Script "scripts/load/ticket-hold.load.js" `
-    -K6Args ($CommonArgs + @(
-    "-e", "VUS=100",
-    "-e", "DURATION=10m",
-    "-e", "ABORT_MIN_HOLD_RATE=0.5"
-))
+#Run-K6Test `
+#    -Name "PLT-LD-06-payment-callback" `
+#    -Script "scripts/load/payment-callback.load.js" `
+#    -K6Args ($CommonArgs + @(
+#    "-e", "CALLBACK_ORDER_COUNT=20",
+#    "-e", "CALLBACK_RATE=60",
+#    "-e", "PREALLOCATED_VUS=20",
+#    "-e", "MAX_VUS=100",
+#    "-e", "DURATION=10m",
+#    "-e", "SEPAY_SECRET_KEY=dev-sepay-secret",
+#    "-e", "ABORT_MIN_BUSINESS_RATE=0.5"
+#))
 
-Run-K6Test `
-    -Name "PLT-LD-05-primary-order" `
-    -Script "scripts/load/primary-order.load.js" `
-    -K6Args ($CommonArgs + @(
-    "-e", "VUS=100",
-    "-e", "DURATION=15m",
-    "-e", "ABORT_MIN_ORDER_RATE=0.5",
-    "-e", "ABORT_MIN_DUPLICATE_GUARD_RATE=0.5"
-))
-
-Run-K6Test `
-    -Name "PLT-LD-06-payment-callback" `
-    -Script "scripts/load/payment-callback.load.js" `
-    -K6Args ($CommonArgs + @(
-    "-e", "CALLBACK_ORDER_COUNT=20",
-    "-e", "CALLBACK_RATE=60",
-    "-e", "PREALLOCATED_VUS=20",
-    "-e", "MAX_VUS=100",
-    "-e", "DURATION=10m",
-    "-e", "SEPAY_SECRET_KEY=dev-sepay-secret",
-    "-e", "ABORT_MIN_BUSINESS_RATE=0.5"
-))
-
-Run-K6Test `
-    -Name "PLT-LD-07-checkin" `
-    -Script "scripts/load/checkin.load.js" `
-    -K6Args ($CommonArgs + @(
-    "-e", "SCAN_RATE=120",
-    "-e", "PREALLOCATED_VUS=20",
-    "-e", "MAX_VUS=100",
-    "-e", "DURATION=10m",
-    "-e", "PREFLIGHT_SCAN=true",
-    "-e", "ABORT_MIN_QR_RATE=0.5",
-    "-e", "ABORT_MIN_SCAN_RATE=0.5"
-))
-
-Run-K6Test `
-    -Name "PLT-LD-08-resale" `
-    -Script "scripts/load/resale.load.js" `
-    -K6Args ($CommonArgs + @(
-    "-e", "VUS=50",
-    "-e", "DURATION=10m",
-    "-e", "ABORT_MIN_SOLD_TWICE_GUARD_RATE=0.5"
-))
+#Run-K6Test `
+#    -Name "PLT-LD-07-checkin" `
+#    -Script "scripts/load/checkin.load.js" `
+#    -K6Args ($CommonArgs + @(
+#    "-e", "SCAN_RATE=120",
+#    "-e", "PREALLOCATED_VUS=20",
+#    "-e", "MAX_VUS=100",
+#    "-e", "DURATION=10m",
+#    "-e", "PREFLIGHT_SCAN=true",
+#    "-e", "ABORT_MIN_QR_RATE=0.5",
+#    "-e", "ABORT_MIN_SCAN_RATE=0.5"
+#))
+#
+#Run-K6Test `
+#    -Name "PLT-LD-08-resale" `
+#    -Script "scripts/load/resale.load.js" `
+#    -K6Args ($CommonArgs + @(
+#    "-e", "VUS=50",
+#    "-e", "DURATION=10m",
+#    "-e", "ABORT_MIN_SOLD_TWICE_GUARD_RATE=0.5"
+#))
 
 Write-Host ""
 Write-Host "========================================"

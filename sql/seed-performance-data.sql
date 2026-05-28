@@ -379,7 +379,7 @@ SELECT
     'https://res.cloudinary.com/dvnnvjtau/image/upload/v1779873450/plt-flash-sale-banner_yarm9w.jpg',
     'https://res.cloudinary.com/dvnnvjtau/image/upload/v1779873451/plt-resale-banner_upmvfz.jpg',
     'Seeded event for EvoTicket performance testing.',
-    5000,
+    60000,
     organizer.id,
     NULL,
     true,
@@ -465,9 +465,9 @@ SELECT
     NOW()
 FROM flash_showtime fs
     CROSS JOIN (VALUES
-    ('PLT VIP',      'Performance VIP ticket',      2500000::numeric, 500,  4),
-    ('PLT Standard', 'Performance standard ticket', 1200000::numeric, 1500, 6),
-    ('PLT General',  'Performance general ticket',  500000::numeric,  3000, 10)
+    ('PLT VIP',      'Performance VIP ticket',      2500000::numeric, 500,   100),
+    ('PLT Standard', 'Performance standard ticket', 1200000::numeric, 1500,  100),
+    ('PLT General',  'Performance general ticket',  500000::numeric,  50000, 100000)
     ) AS v(type_name, description, price, quantity_total, max_purchase)
     RETURNING id, type_name, price, showtime_id
     ),
@@ -524,7 +524,7 @@ SELECT
     'https://res.cloudinary.com/dvnnvjtau/image/upload/v1779873450/plt-flash-sale-banner_yarm9w.jpg',
     'https://res.cloudinary.com/dvnnvjtau/image/upload/v1779873451/plt-resale-banner_upmvfz.jpg',
     'Seeded event for EvoTicket check-in performance testing.',
-    1000,
+    2000,
     organizer.id,
     NULL,
     false,
@@ -598,7 +598,7 @@ SELECT
     'PLT Checkin Ticket',
     'Ticket used for check-in performance test',
     300000,
-    1000,
+    1500,
     0,
     1,
     1,
@@ -890,7 +890,7 @@ SELECT
     format('PLT-CHECKIN-SESSION-%04s', n),
     NOW(),
     NOW()
-FROM generate_series(1, 120) AS n, buyer, checkin_event ce
+FROM generate_series(1, 1500) AS n, buyer, checkin_event ce
     RETURNING id, order_code, user_id, event_id
     ),
 

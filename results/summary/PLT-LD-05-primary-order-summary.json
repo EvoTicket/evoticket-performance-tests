@@ -1,0 +1,252 @@
+{
+    "root_group": {
+        "groups": {
+            "setup": {
+                "name": "setup",
+                "path": "::setup",
+                "id": "5c0f8025f7e0b6654089e5b00e950f1a",
+                "groups": {},
+                "checks": {
+                        "POST /iam-service/api/auth/login status in [200]": {
+                            "name": "POST /iam-service/api/auth/login status in [200]",
+                            "path": "::setup::POST /iam-service/api/auth/login status in [200]",
+                            "id": "2409eed383cc331a907897d303a5218c",
+                            "passes": 1,
+                            "fails": 0
+                        },
+                        "login status is 200": {
+                            "id": "bb27b460b057923f4a083e3603c038b9",
+                            "passes": 1,
+                            "fails": 0,
+                            "name": "login status is 200",
+                            "path": "::setup::login status is 200"
+                        },
+                        "login token exists": {
+                            "name": "login token exists",
+                            "path": "::setup::login token exists",
+                            "id": "7521807f5939f6dbf750e8299fbbded8",
+                            "passes": 1,
+                            "fails": 0
+                        }
+                    }
+            }
+        },
+        "checks": {
+            "POST /iam-service/api/auth/login status in [200]": {
+                "fails": 0,
+                "name": "POST /iam-service/api/auth/login status in [200]",
+                "path": "::POST /iam-service/api/auth/login status in [200]",
+                "id": "28b46ab594e1ca15abc634ac4f3587a3",
+                "passes": 25528
+            },
+            "login status is 200": {
+                "id": "baba87e761865dc93085ee0c1fe25f4c",
+                "passes": 25528,
+                "fails": 0,
+                "name": "login status is 200",
+                "path": "::login status is 200"
+            },
+            "login token exists": {
+                "fails": 0,
+                "name": "login token exists",
+                "path": "::login token exists",
+                "id": "b072df1d3ac04c2150ffa1d315c98ef0",
+                "passes": 25528
+            },
+            "login success": {
+                "id": "5e9145e3435397cfb51ed9c3151ba755",
+                "passes": 25528,
+                "fails": 0,
+                "name": "login success",
+                "path": "::login success"
+            },
+            "reserve before order succeeded": {
+                "name": "reserve before order succeeded",
+                "path": "::reserve before order succeeded",
+                "id": "c5345f4abc8615ea46781b4814200d4f",
+                "passes": 25528,
+                "fails": 0
+            },
+            "booking session exists": {
+                "id": "948f6e606ec646f1719f7d1780e33d20",
+                "passes": 25528,
+                "fails": 0,
+                "name": "booking session exists",
+                "path": "::booking session exists"
+            },
+            "create order status is 201": {
+                "name": "create order status is 201",
+                "path": "::create order status is 201",
+                "id": "96e695ad9ef1e3be1c36e5117eed56da",
+                "passes": 25154,
+                "fails": 374
+            },
+            "payment redirect exists": {
+                "name": "payment redirect exists",
+                "path": "::payment redirect exists",
+                "id": "686a9c832354da58ee50d03a1d456f2c",
+                "passes": 25154,
+                "fails": 374
+            },
+            "order code can be read from redirect": {
+                "name": "order code can be read from redirect",
+                "path": "::order code can be read from redirect",
+                "id": "f7a38f2bd42cc002dd9f25fd357202de",
+                "passes": 25154,
+                "fails": 374
+            }
+        },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "metrics": {
+        "duplicate_order_guard_ok": {
+            "passes": 25154,
+            "fails": 374,
+            "thresholds": {
+                "rate>0.95": false,
+                "rate>0.5": false
+            },
+            "value": 0.9853494202444375
+        },
+        "primary_order_reserve_ok": {
+            "passes": 25528,
+            "fails": 0,
+            "value": 1
+        },
+        "http_req_duration": {
+            "p(95)": 1367.9274099999996,
+            "avg": 506.754513542766,
+            "min": 10.4312,
+            "med": 371.0702,
+            "max": 9988.6237,
+            "p(90)": 1093.7527400000001,
+            "thresholds": {
+                "p(95)<1500": false
+            }
+        },
+        "http_req_failed": {
+            "passes": 374,
+            "fails": 76213,
+            "thresholds": {
+                "rate<0.05": false,
+                "rate<0.2": false
+            },
+            "value": 0.004883335291890269
+        },
+        "http_req_tls_handshaking": {
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0
+        },
+        "http_req_sending": {
+            "avg": 0.05334557300847392,
+            "min": 0,
+            "med": 0,
+            "max": 353.2996,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "vus": {
+            "value": 9,
+            "min": 0,
+            "max": 100
+        },
+        "primary_orders_created": {
+            "count": 25154,
+            "rate": 27.814601710156538
+        },
+        "http_req_blocked": {
+            "avg": 0.011393263869847348,
+            "min": 0,
+            "med": 0,
+            "max": 91.4516,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_waiting": {
+            "p(90)": 1092.9090000000006,
+            "p(95)": 1366.9267499999999,
+            "avg": 506.2852742293054,
+            "min": 10.0335,
+            "med": 370.4254,
+            "max": 9988.6237
+        },
+        "http_req_receiving": {
+            "p(90)": 0.5764,
+            "p(95)": 0.9991,
+            "avg": 0.4158937404520331,
+            "min": 0,
+            "med": 0,
+            "max": 2160.7968
+        },
+        "http_req_connecting": {
+            "avg": 0.0014665609045921642,
+            "min": 0,
+            "med": 0,
+            "max": 2.4289,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "vus_max": {
+            "value": 100,
+            "min": 100,
+            "max": 100
+        },
+        "data_received": {
+            "count": 59067034,
+            "rate": 65314.70242944559
+        },
+        "iterations": {
+            "count": 25528,
+            "rate": 28.228160628801625
+        },
+        "primary_order_ok": {
+            "passes": 50308,
+            "fails": 748,
+            "thresholds": {
+                "rate>0.9": false,
+                "rate>0.5": false
+            },
+            "value": 0.9853494202444375
+        },
+        "iteration_duration": {
+            "min": 1114.7284,
+            "med": 3409.0041499999998,
+            "max": 12656.3167,
+            "p(90)": 5219.578579999999,
+            "p(95)": 5784.289985,
+            "avg": 3530.2475687793763
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 506.49569218768175,
+            "min": 10.4312,
+            "med": 370.9051,
+            "max": 9988.6237,
+            "p(90)": 1093.57968,
+            "p(95)": 1367.3981599999986
+        },
+        "checks": {
+            "passes": 228633,
+            "fails": 1122,
+            "thresholds": {
+                "rate>0.95": false,
+                "rate>0.5": false
+            },
+            "value": 0.9951165371809101
+        },
+        "http_reqs": {
+            "count": 76587,
+            "rate": 84.68779920393412
+        },
+        "data_sent": {
+            "count": 36046959,
+            "rate": 39859.73632214926
+        }
+    },
+    "setup_data": {}
+}

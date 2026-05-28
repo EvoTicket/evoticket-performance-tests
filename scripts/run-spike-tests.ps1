@@ -75,21 +75,21 @@ $CommonArgs = @(
     "-e", "ABORT_DELAY=30s"
 )
 
-Run-K6Test `
-    -Name "PLT-SP-01-browse-search-spike" `
-    -Script "scripts/spike/browse-search.spike.js" `
-    -K6Args ($CommonArgs + @(
-    "-e", "BASELINE_VUS=20",
-    "-e", "PEAK_VUS=200",
-    "-e", "WARMUP_DURATION=30s",
-    "-e", "SPIKE_RAMP_DURATION=15s",
-    "-e", "SPIKE_HOLD_DURATION=2m",
-    "-e", "RECOVERY_DURATION=30s",
-    "-e", "COOLDOWN_DURATION=45s",
-    "-e", "ABORT_MAX_HTTP_ERROR_RATE=0.4",
-    "-e", "ABORT_MIN_CHECK_RATE=0.3",
-    "-e", "ABORT_MIN_BUSINESS_RATE=0.3"
-))
+#Run-K6Test `
+#    -Name "PLT-SP-01-browse-search-spike" `
+#    -Script "scripts/spike/browse-search.spike.js" `
+#    -K6Args ($CommonArgs + @(
+#    "-e", "BASELINE_VUS=20",
+#    "-e", "PEAK_VUS=200",
+#    "-e", "WARMUP_DURATION=30s",
+#    "-e", "SPIKE_RAMP_DURATION=15s",
+#    "-e", "SPIKE_HOLD_DURATION=2m",
+#    "-e", "RECOVERY_DURATION=30s",
+#    "-e", "COOLDOWN_DURATION=45s",
+#    "-e", "ABORT_MAX_HTTP_ERROR_RATE=0.4",
+#    "-e", "ABORT_MIN_CHECK_RATE=0.3",
+#    "-e", "ABORT_MIN_BUSINESS_RATE=0.3"
+#))
 
 Run-K6Test `
     -Name "PLT-SP-03-checkin-gate-spike" `

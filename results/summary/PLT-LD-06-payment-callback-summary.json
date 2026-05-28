@@ -1,0 +1,156 @@
+{
+    "metrics": {
+        "data_received": {
+            "count": 1616,
+            "rate": 16645.825049906573
+        },
+        "http_req_waiting": {
+            "p(95)": 71.91670500000001,
+            "avg": 43.29945,
+            "min": 11.5025,
+            "med": 43.29945,
+            "max": 75.0964,
+            "p(90)": 68.73701000000001
+        },
+        "http_reqs": {
+            "count": 2,
+            "rate": 20.601268626121996
+        },
+        "http_req_receiving": {
+            "p(95)": 0.47822999999999993,
+            "avg": 0.2517,
+            "min": 0,
+            "med": 0.2517,
+            "max": 0.5034,
+            "p(90)": 0.45305999999999996
+        },
+        "http_req_duration": {
+            "max": 75.0964,
+            "p(90)": 68.78735,
+            "p(95)": 71.94187500000001,
+            "avg": 43.55115,
+            "min": 12.0059,
+            "med": 43.55115000000001,
+            "thresholds": {
+                "p(95)<1000": false
+            }
+        },
+        "http_req_connecting": {
+            "p(95)": 0.482505,
+            "avg": 0.25395,
+            "min": 0,
+            "med": 0.25395,
+            "max": 0.5079,
+            "p(90)": 0.45711
+        },
+        "http_req_tls_handshaking": {
+            "p(95)": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0
+        },
+        "http_req_failed": {
+            "passes": 1,
+            "fails": 1,
+            "thresholds": {
+                "rate<0.05": true,
+                "rate<0.2": true
+            },
+            "value": 0.5
+        },
+        "checks": {
+            "passes": 3,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.95": false,
+                "rate>0.5": false
+            },
+            "value": 1
+        },
+        "http_req_duration{expected_response:true}": {
+            "med": 75.0964,
+            "max": 75.0964,
+            "p(90)": 75.0964,
+            "p(95)": 75.0964,
+            "avg": 75.0964,
+            "min": 75.0964
+        },
+        "data_sent": {
+            "count": 757,
+            "rate": 7797.580174987176
+        },
+        "http_req_blocked": {
+            "avg": 3.91745,
+            "min": 0,
+            "med": 3.91745,
+            "max": 7.8349,
+            "p(90)": 7.051410000000001,
+            "p(95)": 7.443155
+        },
+        "payment_callback_duplicate_safe": {
+            "passes": 0,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.95": false,
+                "rate>0.5": false
+            },
+            "value": 0
+        },
+        "payment_callback_ok": {
+            "passes": 0,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.95": false,
+                "rate>0.5": false
+            },
+            "value": 0
+        },
+        "http_req_sending": {
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0
+        }
+    },
+    "root_group": {
+        "checks": {},
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {
+                "setup": {
+                    "name": "setup",
+                    "path": "::setup",
+                    "id": "5c0f8025f7e0b6654089e5b00e950f1a",
+                    "groups": {},
+                    "checks": {
+                            "POST /iam-service/api/auth/login status in [200]": {
+                                "name": "POST /iam-service/api/auth/login status in [200]",
+                                "path": "::setup::POST /iam-service/api/auth/login status in [200]",
+                                "id": "2409eed383cc331a907897d303a5218c",
+                                "passes": 1,
+                                "fails": 0
+                            },
+                            "login status is 200": {
+                                "path": "::setup::login status is 200",
+                                "id": "bb27b460b057923f4a083e3603c038b9",
+                                "passes": 1,
+                                "fails": 0,
+                                "name": "login status is 200"
+                            },
+                            "login token exists": {
+                                "passes": 1,
+                                "fails": 0,
+                                "name": "login token exists",
+                                "path": "::setup::login token exists",
+                                "id": "7521807f5939f6dbf750e8299fbbded8"
+                            }
+                        }
+                }
+            }
+    }
+}

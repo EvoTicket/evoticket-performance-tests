@@ -1,0 +1,234 @@
+{
+    "setup_data": {},
+    "root_group": {
+            "path": "",
+            "id": "d41d8cd98f00b204e9800998ecf8427e",
+            "groups": {
+                "setup": {
+                    "name": "setup",
+                    "path": "::setup",
+                    "id": "5c0f8025f7e0b6654089e5b00e950f1a",
+                    "groups": {},
+                    "checks": {
+                            "POST /iam-service/api/auth/login status in [200]": {
+                                "passes": 1,
+                                "fails": 0,
+                                "name": "POST /iam-service/api/auth/login status in [200]",
+                                "path": "::setup::POST /iam-service/api/auth/login status in [200]",
+                                "id": "2409eed383cc331a907897d303a5218c"
+                            },
+                            "login status is 200": {
+                                "path": "::setup::login status is 200",
+                                "id": "bb27b460b057923f4a083e3603c038b9",
+                                "passes": 1,
+                                "fails": 0,
+                                "name": "login status is 200"
+                            },
+                            "login token exists": {
+                                "name": "login token exists",
+                                "path": "::setup::login token exists",
+                                "id": "7521807f5939f6dbf750e8299fbbded8",
+                                "passes": 1,
+                                "fails": 0
+                            }
+                        }
+                }
+            },
+            "checks": {
+                "POST /iam-service/api/auth/login status in [200]": {
+                    "name": "POST /iam-service/api/auth/login status in [200]",
+                    "path": "::POST /iam-service/api/auth/login status in [200]",
+                    "id": "28b46ab594e1ca15abc634ac4f3587a3",
+                    "passes": 13407,
+                    "fails": 0
+                },
+                "login status is 200": {
+                    "path": "::login status is 200",
+                    "id": "baba87e761865dc93085ee0c1fe25f4c",
+                    "passes": 13407,
+                    "fails": 0,
+                    "name": "login status is 200"
+                },
+                "login token exists": {
+                    "name": "login token exists",
+                    "path": "::login token exists",
+                    "id": "b072df1d3ac04c2150ffa1d315c98ef0",
+                    "passes": 13407,
+                    "fails": 0
+                },
+                "login success": {
+                    "name": "login success",
+                    "path": "::login success",
+                    "id": "5e9145e3435397cfb51ed9c3151ba755",
+                    "passes": 13407,
+                    "fails": 0
+                },
+                "event detail status is 200": {
+                    "passes": 13407,
+                    "fails": 0,
+                    "name": "event detail status is 200",
+                    "path": "::event detail status is 200",
+                    "id": "bcab385daee2345f75fd722650d7dcf1"
+                },
+                "showtimes status is 200": {
+                    "path": "::showtimes status is 200",
+                    "id": "a716203dcfab0b20fe9e952a437a8a01",
+                    "passes": 13407,
+                    "fails": 0,
+                    "name": "showtimes status is 200"
+                },
+                "showtimes contain PLT data": {
+                    "passes": 13407,
+                    "fails": 0,
+                    "name": "showtimes contain PLT data",
+                    "path": "::showtimes contain PLT data",
+                    "id": "e8c241bc7fb78324468ae583a36ac39b"
+                },
+                "ticket types status is 200": {
+                    "fails": 0,
+                    "name": "ticket types status is 200",
+                    "path": "::ticket types status is 200",
+                    "id": "0f8f69791fbb988a6ce1de61831a0365",
+                    "passes": 13407
+                },
+                "ticket types contain PLT data/default ticket type": {
+                    "name": "ticket types contain PLT data/default ticket type",
+                    "path": "::ticket types contain PLT data/default ticket type",
+                    "id": "40ed8a771fc7a081206f77c0eaf4c4c0",
+                    "passes": 13407,
+                    "fails": 0
+                }
+            },
+            "name": ""
+        },
+    "metrics": {
+            "iterations": {
+                "count": 13407,
+                "rate": 22.22714810072175
+            },
+            "http_req_sending": {
+                "avg": 0.02295992131563244,
+                "min": 0,
+                "med": 0,
+                "max": 125.5022,
+                "p(90)": 0,
+                "p(95)": 0
+            },
+            "http_req_waiting": {
+                "max": 1174.7084,
+                "p(90)": 160.70773,
+                "p(95)": 238.257765,
+                "avg": 61.403508416616766,
+                "min": 3.8386,
+                "med": 24.08365
+            },
+            "http_req_duration{expected_response:true}": {
+                "p(95)": 238.38996499999985,
+                "avg": 61.69010095838303,
+                "min": 4.1406,
+                "med": 24.3958,
+                "max": 1222.915,
+                "p(90)": 160.97058000000004
+            },
+            "data_sent": {
+                "count": 21329641,
+                "rate": 35361.90717104697
+            },
+            "http_req_failed": {
+                "passes": 0,
+                "fails": 53632,
+                "thresholds": {
+                    "rate<0.2": false,
+                    "rate<0.01": false
+                },
+                "value": 0
+            },
+            "vus_max": {
+                "value": 50,
+                "min": 50,
+                "max": 50
+            },
+            "iteration_duration": {
+                "avg": 2241.6174575445702,
+                "min": 1092.6243,
+                "med": 2232.3973,
+                "max": 4426.0576,
+                "p(90)": 3049.0384,
+                "p(95)": 3162.28748
+            },
+            "http_req_duration": {
+                "med": 24.3958,
+                "max": 1222.915,
+                "p(90)": 160.97058000000004,
+                "p(95)": 238.38996499999985,
+                "avg": 61.69010095838303,
+                "min": 4.1406,
+                "thresholds": {
+                    "p(95)<1000": false
+                }
+            },
+            "http_req_connecting": {
+                "min": 0,
+                "med": 0,
+                "max": 6.5969,
+                "p(90)": 0,
+                "p(95)": 0,
+                "avg": 0.0010413670942720765
+            },
+            "vus": {
+                "value": 1,
+                "min": 1,
+                "max": 50
+            },
+            "http_reqs": {
+                "count": 53632,
+                "rate": 88.91522390825008
+            },
+            "booking_ticket_types_ok": {
+                "passes": 13407,
+                "fails": 0,
+                "thresholds": {
+                    "rate>0.95": false,
+                    "rate>0.5": false
+                },
+                "value": 1
+            },
+            "data_received": {
+                "count": 155854872,
+                "rate": 258388.10488275017
+            },
+            "http_req_blocked": {
+                "med": 0,
+                "max": 12.2426,
+                "p(90)": 0,
+                "p(95)": 0,
+                "avg": 0.005222581667661095,
+                "min": 0
+            },
+            "checks": {
+                "passes": 120666,
+                "fails": 0,
+                "thresholds": {
+                    "rate>0.5": false,
+                    "rate>0.95": false
+                },
+                "value": 1
+            },
+            "http_req_tls_handshaking": {
+                "avg": 0,
+                "min": 0,
+                "med": 0,
+                "max": 0,
+                "p(90)": 0,
+                "p(95)": 0
+            },
+            "http_req_receiving": {
+                "p(90)": 0.6471,
+                "p(95)": 1.0108,
+                "avg": 0.26363262045047725,
+                "min": 0,
+                "med": 0,
+                "max": 117.4885
+            }
+        }
+}

@@ -1,0 +1,243 @@
+{
+    "setup_data": {},
+    "root_group": {
+            "groups": {
+                "setup": {
+                    "name": "setup",
+                    "path": "::setup",
+                    "id": "5c0f8025f7e0b6654089e5b00e950f1a",
+                    "groups": {},
+                    "checks": {
+                            "POST /iam-service/api/auth/login status in [200]": {
+                                "id": "2409eed383cc331a907897d303a5218c",
+                                "passes": 1,
+                                "fails": 0,
+                                "name": "POST /iam-service/api/auth/login status in [200]",
+                                "path": "::setup::POST /iam-service/api/auth/login status in [200]"
+                            },
+                            "login status is 200": {
+                                "fails": 0,
+                                "name": "login status is 200",
+                                "path": "::setup::login status is 200",
+                                "id": "bb27b460b057923f4a083e3603c038b9",
+                                "passes": 1
+                            },
+                            "login token exists": {
+                                "name": "login token exists",
+                                "path": "::setup::login token exists",
+                                "id": "7521807f5939f6dbf750e8299fbbded8",
+                                "passes": 1,
+                                "fails": 0
+                            }
+                        }
+                }
+            },
+            "checks": {
+                "POST /iam-service/api/auth/login status in [200]": {
+                    "passes": 19143,
+                    "fails": 0,
+                    "name": "POST /iam-service/api/auth/login status in [200]",
+                    "path": "::POST /iam-service/api/auth/login status in [200]",
+                    "id": "28b46ab594e1ca15abc634ac4f3587a3"
+                },
+                "login status is 200": {
+                    "id": "baba87e761865dc93085ee0c1fe25f4c",
+                    "passes": 19143,
+                    "fails": 0,
+                    "name": "login status is 200",
+                    "path": "::login status is 200"
+                },
+                "login token exists": {
+                    "name": "login token exists",
+                    "path": "::login token exists",
+                    "id": "b072df1d3ac04c2150ffa1d315c98ef0",
+                    "passes": 19143,
+                    "fails": 0
+                },
+                "login success": {
+                    "id": "5e9145e3435397cfb51ed9c3151ba755",
+                    "passes": 19143,
+                    "fails": 0,
+                    "name": "login success",
+                    "path": "::login success"
+                },
+                "availability status is 200": {
+                    "name": "availability status is 200",
+                    "path": "::availability status is 200",
+                    "id": "905421068fbc26b3264dea73d229545f",
+                    "passes": 19143,
+                    "fails": 0
+                },
+                "availability contains target ticket type": {
+                    "passes": 19143,
+                    "fails": 0,
+                    "name": "availability contains target ticket type",
+                    "path": "::availability contains target ticket type",
+                    "id": "bdfca7a1ab836cea4651847fab61568d"
+                },
+                "reserve returns success or business conflict": {
+                    "path": "::reserve returns success or business conflict",
+                    "id": "f04398395fa290978caa44adf2ee6f51",
+                    "passes": 19143,
+                    "fails": 0,
+                    "name": "reserve returns success or business conflict"
+                },
+                "successful reserve has bookingSessionId": {
+                    "passes": 19143,
+                    "fails": 0,
+                    "name": "successful reserve has bookingSessionId",
+                    "path": "::successful reserve has bookingSessionId",
+                    "id": "944646fedf2c819ef4f074bca33d3dc7"
+                },
+                "booking session status is 200": {
+                    "fails": 0,
+                    "name": "booking session status is 200",
+                    "path": "::booking session status is 200",
+                    "id": "c9d28754ec215ca85a723243330bac41",
+                    "passes": 19143
+                }
+            },
+            "name": "",
+            "path": "",
+            "id": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+    "metrics": {
+            "vus": {
+                "value": 1,
+                "min": 1,
+                "max": 100
+            },
+            "ticket_hold_ok": {
+                "passes": 19143,
+                "fails": 0,
+                "thresholds": {
+                    "rate>0.5": false,
+                    "rate>0.9": false
+                },
+                "value": 1
+            },
+            "checks": {
+                "fails": 0,
+                "passes": 172290,
+                "thresholds": {
+                    "rate>0.95": false,
+                    "rate>0.5": false
+                },
+                "value": 1
+            },
+            "http_req_receiving": {
+                "min": 0,
+                "med": 0,
+                "max": 1412.0295,
+                "p(90)": 0.5559,
+                "p(95)": 0.9999,
+                "avg": 0.494109992687005
+            },
+            "http_reqs": {
+                "rate": 126.77954734720547,
+                "count": 76576
+            },
+            "http_req_waiting": {
+                "p(95)": 871.3737,
+                "avg": 282.78019078040234,
+                "min": 3.6609,
+                "med": 169.9629,
+                "max": 4704.0203,
+                "p(90)": 694.31405
+            },
+            "http_req_duration{expected_response:true}": {
+                "p(95)": 872.482125,
+                "avg": 283.321502751516,
+                "min": 4.1761,
+                "med": 170.4794,
+                "max": 4704.0203,
+                "p(90)": 695.10595
+            },
+            "http_req_connecting": {
+                "max": 1.3622,
+                "p(90)": 0,
+                "p(95)": 0,
+                "avg": 0.0008478217718345173,
+                "min": 0,
+                "med": 0
+            },
+            "iterations": {
+                "count": 19143,
+                "rate": 31.693231232599693
+            },
+            "http_req_failed": {
+                "passes": 0,
+                "fails": 76576,
+                "thresholds": {
+                    "rate<0.05": false,
+                    "rate<0.2": false
+                },
+                "value": 0
+            },
+            "http_req_duration": {
+                "avg": 283.321502751516,
+                "min": 4.1761,
+                "med": 170.4794,
+                "max": 4704.0203,
+                "p(90)": 695.10595,
+                "p(95)": 872.482125,
+                "thresholds": {
+                    "p(95)<1000": false
+                }
+            },
+            "data_received": {
+                "rate": 146559.0308773258,
+                "count": 88522988
+            },
+            "http_req_tls_handshaking": {
+                "avg": 0,
+                "min": 0,
+                "med": 0,
+                "max": 0,
+                "p(90)": 0,
+                "p(95)": 0
+            },
+            "http_req_sending": {
+                "avg": 0.04720197842666113,
+                "min": 0,
+                "med": 0,
+                "max": 182.9365,
+                "p(90)": 0,
+                "p(95)": 0
+            },
+            "http_req_blocked": {
+                "p(95)": 0,
+                "avg": 0.01151153233389051,
+                "min": 0,
+                "med": 0,
+                "max": 46.4647,
+                "p(90)": 0
+            },
+            "vus_max": {
+                "min": 100,
+                "max": 100,
+                "value": 100
+            },
+            "data_sent": {
+                "count": 32604506,
+                "rate": 53980.15712702733
+            },
+            "iteration_duration": {
+                "p(90)": 4300.715319999999,
+                "p(95)": 4604.73633,
+                "avg": 3143.7650160319718,
+                "min": 1101.5284,
+                "med": 3092.0463,
+                "max": 8739.5672
+            },
+            "ticket_hold_business_conflict": {
+                "passes": 0,
+                "fails": 19143,
+                "value": 0
+            },
+            "ticket_hold_created": {
+                "count": 19144,
+                "rate": 31.694886836801366
+            }
+        }
+}
